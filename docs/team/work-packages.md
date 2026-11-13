@@ -2,7 +2,7 @@
 
 Карточки можно переносить в issue tracker без изменения технического содержания. Имена исполнителей назначает руководитель команды; здесь указаны роли владельцев. Одна роль может принадлежать тому же человеку, что и другая. Ни одна карточка не считается выполненной наличием одного README или успешным happy path.
 
-Обязательное чтение: [контракты](../contracts/v0.1/README.md), [инварианты](../contracts/v0.1/invariants.md), [приёмка](acceptance.md). Контракты v0.1.0 — общая входная зависимость всех задач. Новый код предпочтительно строить как модули одного core/сервиса; язык окончательно фиксируется с учётом SEC-01 и готового стека. Не переписывать выбранную библиотеку ради единого языка.
+Обязательное чтение: [контракты](../contracts/v0.1/README.md), [инварианты](../contracts/v0.1/invariants.md), [приёмка](acceptance.md), [итог подготовки](preparation-complete.md). Контракты v0.1.1 — общая входная зависимость всех задач. Базовый стек L0 принят в [ADR-0003](../architecture-decision-0003-prototype-stack.md): Rust, Tokio, SQLite/rusqlite, Axum/reqwest и CLI. SEC-01 проверяет libsignal первым кандидатом и при blocker инициирует пересмотр решения; библиотеку не переписывают ради единого языка.
 
 ## Владение и последовательность
 
@@ -60,9 +60,11 @@ flowchart LR
 
 ## SEC-01 — выбор и интеграция E2EE
 
-Вход: [C-02](../contracts/v0.1/client-core.md), ограничения радио, кандидаты SimpleX/libsignal из ADR. Сделать ограниченный прототип выбора; сравнивать конкретные pinned versions, а не названия проектов.
+Вход: [C-02](../contracts/v0.1/client-core.md), ограничения радио, [ADR-0003](../architecture-decision-0003-prototype-stack.md). Сделать ограниченный spike libsignal; SimpleX/SimpleXMQ остаётся альтернативой с отдельной проверкой границ интеграции. Сравнивать конкретные pinned versions, а не названия проектов. Зафиксировать upstream commit, toolchain, лицензию и план обновлений; выбор кандидата не закрывает G-CRYPTO.
 
 Результаты: ADR выбора библиотеки и suite; лицензия/план обновлений; формат и проверка приглашения; создание асинхронной сессии; prekey ownership без двойной выдачи; device/session binding; route wrapping без общего внешнего ID; атомарное сохранение state; запрет downgrade. Измерить байты и dependencies для первого сообщения, обычного сообщения, PQ update, смены устройства и повторного установления сессии.
+
+Обязателен полный PreparedPlan: callbacks/write set session/prekey/identity/route state, control operations, dependency predicates/readiness и измеренный overhead. Доказать atomic commit всех затронутых устройств, reorder/skipped keys, crypto-valid/app-invalid и control-only receive; dependency больше radio budget должна ждать допустимого пути после restart. Совместно с CLIENT-01 поставить положительные/отрицательные CBOR ApplicationOperation vectors. Наличие keystore не объявлять anti-rollback защитой; границу нового профиля и restore согласовать с SEC-02.
 
 Не входит: разработка собственных криптографических примитивов, общественный identity registry, социальное восстановление. Если кандидат не удовлетворяет C-02, оформить конкретный blocker, предложить минимальный adapter/изменение контракта; не выдавать plaintext или неподдерживаемый bypass как успех.
 
@@ -98,6 +100,8 @@ flowchart LR
 
 Выход: runnable client с возможностью заменить test provider на SEC-01 без изменения HTTP peers; tests transaction/CAS/crash. Данные test provider маркируются и не смешиваются с настоящими профилями.
 
+Первый коммит реализации: store/schema и версионированные migrations, create/open с проверкой kek_id, typed errors, независимые inbox/apply/consume workers, per-device PreparedPlan и synthetic provider с независимыми ключами устройств. Применять настройки SQLite из ADR-0003. Отчёт AC-05 содержит два самостоятельных прогона: restart и apply после подтверждённого удаления payload на Relay без refetch. Добавить concurrency/quota/receipt replay tests, read/security/journal resync и ApplicationOperation codec vectors; «21/21 из чата» свидетельством не является.
+
 Не входит: полноценный мобильный UI, backup recovery, группы, перенос plaintext через gateway. Готовность: AC-01, AC-05, AC-07, AC-08; клиент не показывает delivered по gateway/relay ACK.
 
 ## DELIVERY-01 — доставка, повторы и статусы
@@ -105,6 +109,8 @@ flowchart LR
 Вход: Core jobs, C-03/C-04, helper C-07, политика маршрутов. Реализовать retries с тем же ID, per-source cursors, per-device recipient snapshot, независимые path facts, expiry/cancel, выбор IP/Tor/radio без ослабления политики, переключение после восстановления IP.
 
 Выход: worker с fake clock и отключаемыми adapters; пользовательские состояния с точными пояснениями; инъекция ошибок сети. Не входит: решение о криптографии, обход quorum restrictions, отправка новым устройствам старых сообщений без history-transfer.
+
+Jobs хранят immutable route/destination snapshots, lease/worker_id, исходные bytes/ID/expiry и durable dependencies. Проверять policy перед dispatch, ACK по сохранённому binding, cancel в транзакции. Consume jobs создаются вместе с inbox/cursor в TX1; их восстановление не зависит от fetch или успешного apply. Не принимать relay ACK за выполненный crypto prerequisite без правила SEC-01.
 
 Готовность: AC-04, AC-05, AC-08, AC-14, AC-18. Радиопригодность определяется реальным размером конверта и dependencies provider. Возврат на IP не перешифровывает то же событие без транзакционного основания.
 
@@ -134,7 +140,7 @@ flowchart LR
 
 ## SEC-02 — восстановление и второе устройство
 
-Следующий пакет после SEC-01; в текущую реализацию L0 не включён. Результат: ADR и контракт device authorization/revocation, secure history transfer, восстановление идентичности отдельно от истории, запрет replay/cloned ratchet после backup. До этого внешний пилот ограничен контролируемыми тестовыми пользователями.
+Следующий пакет после SEC-01; в текущую реализацию L0 не включён. Результат: ADR и контракт device authorization/revocation, secure history transfer, восстановление идентичности отдельно от истории и создание новых сессий/поколения вместо запуска старого ratchet. Проверить DB-only restore, rollback при сохранённом marker и параллельный полный клон. Указать доверенную опору вне snapshot либо процедуру, исключающую продолжение старого состояния; не предполагать, что любой TPM/Keychain/keystore предоставляет нужный монотонный механизм. L0 допускает restart актуального store, но запрещает импорт старого backup как live profile. G-RECOVERY остаётся незакрытым, внешний пилот до SEC-02 не разрешён.
 
 ## Общая форма сдачи задания
 

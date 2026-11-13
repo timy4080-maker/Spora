@@ -146,7 +146,7 @@ def main():
     docs_count = check_docs()
     api = read_json(CONTRACTS / "openapi.json")
     fixtures = read_json(CONTRACTS / "fixtures.json")
-    require(api["openapi"] == "3.1.0" and api["info"]["version"] == fixtures["contract_version"] == "0.1.0", "Version mismatch")
+    require(api["openapi"] == "3.1.0" and api["info"]["version"] == fixtures["contract_version"] == "0.1.1", "Version mismatch")
     check_refs(api)
     for schema in api["components"]["schemas"].values():
         Draft202012Validator.check_schema(schema)

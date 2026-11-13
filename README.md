@@ -4,6 +4,8 @@
 
 Проект находится на этапе спецификации. Сервисы и клиенты ещё не реализованы.
 
+Первый этап подготовки завершён: [решения по ревью и границы следующей работы](docs/team/preparation-complete.md). Контракт-пакет — v0.1.1; базовый стек прототипа — [Rust, SQLite и Tokio](docs/architecture-decision-0003-prototype-stack.md).
+
 - [Вход в документацию](docs/README.md).
 - [Контракты v0.1](docs/contracts/v0.1/README.md).
 - [Задания команде и зависимости](docs/team/work-packages.md).
