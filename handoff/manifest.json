@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "snapshot_date": "2026-11-13",
+  "timezone": "Europe/Moscow",
+  "root": "Spora",
+  "excluded_from_manifest": [
+    "handoff/manifest.json"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 240,
+      "sha256": "fcc5d5ff718a3d14ab5314ba700e64cc5c3f0b2b3e53f98a3d90fbfd2ff5372e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 989,
+      "sha256": "91bcf1c666807500d09007bd94e142f52214dd8d9840d867b549311e6bd8fffd"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 2258,
+      "sha256": "df840d5dd240218078229c4bd0a312afcadc1c9cae3a29f1b6876550cbbd2e75"
+    },
+    {
+      "path": "docs/architecture-decision-0001.md",
+      "bytes": 59505,
+      "sha256": "a6917608b3f14c247a2851eaefe289bd4a722b7be002d466e73f0b1748e42aa8"
+    },
+    {
+      "path": "docs/architecture-decision-0002-transports.md",
+      "bytes": 38810,
+      "sha256": "3322708772008c132c46c0df0349288623e26492d8db7592ec71bc2dfdc59ddc"
+    },
+    {
+      "path": "docs/contracts/v0.1/README.md",
+      "bytes": 6350,
+      "sha256": "a846c4d9b9fb73398c0a7cbb6475a656a60daa206fb75b8932492d9a9168254d"
+    },
+    {
+      "path": "docs/contracts/v0.1/anti-dpi.md",
+      "bytes": 6179,
+      "sha256": "db2a3f61014ce7962e3962e9d00214eac3fc84d1ba3b5312e534551164c6e75e"
+    },
+    {
+      "path": "docs/contracts/v0.1/client-core.md",
+      "bytes": 13033,
+      "sha256": "280ddcd73c37e085bc9ed31e600e32bfdded259662a213ee6f7693824bd621b4"
+    },
+    {
+      "path": "docs/contracts/v0.1/fixtures.json",
+      "bytes": 21427,
+      "sha256": "1e788df2692b226a97521b575642eaa02f401038618d6bd4279680af64032c2f"
+    },
+    {
+      "path": "docs/contracts/v0.1/gateway.md",
+      "bytes": 9876,
+      "sha256": "73d74df5c1f1a7ed9dbec15a79c859fe35787cc120992293b7cfd75bacf680fd"
+    },
+    {
+      "path": "docs/contracts/v0.1/invariants.md",
+      "bytes": 12201,
+      "sha256": "3fba7b065117cac8277690f7e45c1133ae33e3770ceec307eeee9ca59f6bdf62"
+    },
+    {
+      "path": "docs/contracts/v0.1/meshcore.md",
+      "bytes": 18280,
+      "sha256": "eb98eaf132c6d414cbe7a69506944a9d4005b376351f755b8bcfcdad717ef97a"
+    },
+    {
+      "path": "docs/contracts/v0.1/openapi.json",
+      "bytes": 33889,
+      "sha256": "bcf2648e93b40aebe1742989e98d1dcb0af4f72e5b368814b8b0c50997f7b6ec"
+    },
+    {
+      "path": "docs/contracts/v0.1/ops-and-security.md",
+      "bytes": 7852,
+      "sha256": "760d737f69843fed9a4b66981fb49bea3b7e63b4a76860d3dc5433b336110754"
+    },
+    {
+      "path": "docs/contracts/v0.1/relay.md",
+      "bytes": 9449,
+      "sha256": "35d8936f534fc3f35b845a9cd69d95d228e86e9575f0a2b349767c8dacd34b92"
+    },
+    {
+      "path": "docs/contracts/v0.1/roles.md",
+      "bytes": 8540,
+      "sha256": "46174de2e5dee973ebdc4e4fb447663838b9eb7970f62910d1db016953695428"
+    },
+    {
+      "path": "docs/reviews/c01-c02-review-2026-11-13.md",
+      "bytes": 30765,
+      "sha256": "2650256d293de0e8cda323f2dfc34ed486dacc7b100c5d503458812078ab8f8e"
+    },
+    {
+      "path": "docs/team/acceptance.md",
+      "bytes": 11087,
+      "sha256": "49c7d2b02367aaeb1aebe1c29451dbfc093c2a89ac0a98bab170d4c9703a38e1"
+    },
+    {
+      "path": "docs/team/verification-report.md",
+      "bytes": 4856,
+      "sha256": "7f037410f3707e57612aaf360ea73c7032b0c4c2daf5e2089aa4721f00de110b"
+    },
+    {
+      "path": "docs/team/work-packages.md",
+      "bytes": 19070,
+      "sha256": "a6001f988dff5227680478d9b2227cf671cd6fa856079cca4de7eeb65d014e77"
+    },
+    {
+      "path": "handoff/CONTEXT.md",
+      "bytes": 7791,
+      "sha256": "831864983500cc6f9f1e51ed493865ac2720f8c7d87d587c2106e80fa51bd222"
+    },
+    {
+      "path": "handoff/SOURCE-MAP.md",
+      "bytes": 2225,
+      "sha256": "26c9d87691de916b8479e08b1f0b53d5b224a155af27280cde56ea7b6e15264d"
+    },
+    {
+      "path": "handoff/START_HERE.md",
+      "bytes": 4142,
+      "sha256": "c6afc09d8f5efd2ffeb1ea73c056f3e10d5c2bd2aebed05c826f7b5c8f497f3b"
+    },
+    {
+      "path": "handoff/TRANSFER-VERIFICATION.md",
+      "bytes": 2851,
+      "sha256": "00cd48f005655edcd4b53a77c5e6afd69191ae8a8aaa4c00d2d48a3db238aa06"
+    },
+    {
+      "path": "handoff/UNPACK_PROMPT.txt",
+      "bytes": 5461,
+      "sha256": "ac0aae8c71fbd8b832fa1294fc7b2a598d4f655ad15027d0bffbc4b58ae556cb"
+    },
+    {
+      "path": "handoff/conversations/architecture-chat.md",
+      "bytes": 31452,
+      "sha256": "82ac339b4f590e9dde81989ffc02ed3c94545ecb888714529fcb8268eaef44ee"
+    },
+    {
+      "path": "handoff/conversations/client-core-review-chat.md",
+      "bytes": 8385,
+      "sha256": "290c34ca534c73b82bf9c7ab29a76781e3bb720f0fdc8057a8df94a865101bec"
+    },
+    {
+      "path": "handoff/conversations/transfer-chat.md",
+      "bytes": 9545,
+      "sha256": "2e77aef8e570d7768636573c9c28c02fd5db74f78998dafc39c9b45d884b9128"
+    },
+    {
+      "path": "handoff/sources/client-core-discussion.txt",
+      "bytes": 166045,
+      "sha256": "18b00b36a388f91f99aaccf0ef9242ad148bcdcaddbe1b9e294e77cfb1870867"
+    },
+    {
+      "path": "handoff/sources/initial-concept.txt",
+      "bytes": 60979,
+      "sha256": "972890f47bfc12ed63b891c11fb94a77af7a4255e0ebe5f8ccfc591412ec0a7f"
+    },
+    {
+      "path": "handoff/sources/initial-critique.txt",
+      "bytes": 25775,
+      "sha256": "fd79d505c095acb262d5718f9459d33c95eb0918c24b519361f5b54b39ee2e79"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 188,
+      "sha256": "26af78165efec0bb7675f65fb354c86f76b1739abb13be9bf7c99c4aac9b7d2a"
+    },
+    {
+      "path": "tools/validate_contracts.py",
+      "bytes": 10538,
+      "sha256": "0c0dc8ef1fa700b68a891c8e5ef7dbb8136b5bc93a09c5c75dd3d35738b79b5b"
+    },
+    {
+      "path": "tools/verify_transfer.py",
+      "bytes": 1437,
+      "sha256": "34663a9336d1eb1d6028fb6a3f294d52cccb6dc6ec63d3956f5d21bd9780327a"
+    }
+  ]
+}
