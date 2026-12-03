@@ -6,6 +6,8 @@
 
 | Задача | Документ |
 |---|---|
+| Провести полное ревью проекта | [Пакет ревью](review-package.md), [вопросы](review-questions.md), [покрытие AC](review-coverage.md) |
+| Увидеть текущее состояние всех частей и следующие шаги | [Состояние и план проекта](team/project-status.md) |
 | Понять принятые решения | [ADR-0001](architecture-decision-0001.md), [ADR-0002: zapret и MeshCore](architecture-decision-0002-transports.md), [ADR-0003: стек L0](architecture-decision-0003-prototype-stack.md) |
 | Узнать результат первого этапа | [Подготовка к разработке и ответ на ревью](team/preparation-complete.md) |
 | Узнать нормативные интерфейсы | [Контракты v0.1](contracts/v0.1/README.md) |
