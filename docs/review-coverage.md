@@ -38,3 +38,5 @@
 | AC-17 | Опубликованы измерения SEC | [исторические прогоны SEC, отчёт на 6060f4a](https://github.com/timy4080-maker/spora-sec/blob/6060f4a/docs/verification.md) | Prerequisite после restart и перенос по радио |
 | AC-18 | Есть сценарий испытания | [v0.1.1, документация и векторы](team/acceptance.md) | Полный прогон на независимых узлах |
 | AC-19 | Проверки отдельных старых снимков | [97d5b5c, Windows Rust и HTTP/TLS](https://github.com/timy4080-maker/spora-relay/blob/97d5b5c/docs/acceptance.md) · [f5ab5fa, процессы на loopback](https://github.com/timy4080-maker/spora-gateway/blob/f5ab5fa/docs/acceptance.md) | Полный откат, потеря диска и SEC-02 |
+
+На Client a3c139c после исправления тестовой команды прошли по 40 тестов на Ubuntu и Windows. В строках AC-01, AC-05 и AC-08 статус отдельных условий полного оракула по-прежнему требует сверки. [CI](https://github.com/timy4080-maker/spora-client/actions/runs/47296116742).

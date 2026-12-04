@@ -17,7 +17,7 @@
 
 - Synthetic Android в spora-client остаётся локальной демонстрацией L0. Изменения выделяют spora-lab и добавляют JNI и интерфейс с локальными тестовыми ролями. Сохранены в исходном рабочем дереве. Перенос в защищённый Android имеет смысл для отдельных элементов интерфейса после проверки, поскольку модели профиля и шифрования различаются.
 - Защищённый Android проверяется по PR #6 и указанному исходному SHA. Материалы физических испытаний уже опубликованы. Следующую интеграцию следует делать отдельной веткой от выбранного исходного SHA.
-- Зависимость Relay от spora-client 60804711d61290a0b973435bb776d330db313438 опубликована в codex/sec01-reviewed-base. Windows CI успешен, Ubuntu CI завершился с exit code 1. Relay 97d5b5c и Gateway f5ab5fa имеют успешные опубликованные проверки. [CI клиента](https://github.com/timy4080-maker/spora-client/actions/runs/43825225605) · [PR Android](https://github.com/timy4080-maker/spora-sec/pull/6).
+- Зависимость Relay от spora-client 60804711d61290a0b973435bb776d330db313438 опубликована в codex/sec01-reviewed-base. Windows CI успешен, исходный Ubuntu CI остановился на unused_mut в тестовой команде. [Повторный CI на a3c139c](https://github.com/timy4080-maker/spora-client/actions/runs/47296116742) прошёл на Ubuntu и Windows, по 40 тестов. Relay 97d5b5c и Gateway f5ab5fa имеют успешные опубликованные проверки. [CI клиента](https://github.com/timy4080-maker/spora-client/actions/runs/43825225605) · [PR Android](https://github.com/timy4080-maker/spora-sec/pull/6).
 
 ## Эксплуатация кандидата
 
